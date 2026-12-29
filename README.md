@@ -36,3 +36,22 @@ bash blender/review.sh blender/donut.blend SM_Brioche SM_Glaze SM_Sprinkles
 | 合计 | 532,800 | 49,480 |
 
 上述数值只统计甜甜圈的三个网格。检查范围包括底部接地、封闭性、法线方向、UV 和 GLB 回读。多角度检查图位于临时目录 `_qa`，可按需重建。
+
+## Amber Dusk · 暮色卧室
+
+[打开卧室预览](bedroom.html) · [原图](bedroom.png) · [Blender 工程](blender/bedroom.blend) · [GLB](public/models/bedroom.glb)
+
+![暮色卧室](bedroom.png)
+
+这是同一目录下的独立卧室场景，按米建模。室内宽 5.4 米，净高 3.12 米。暖木床头搭配亚麻床品，阅读角靠窗。镜头一侧敞开，便于布光和拍摄。画面是室内设计效果图，未依据实际户型测绘。
+
+在 Blender 5.2 中打开 bedroom.blend，按 F12 可重渲染 1920 × 1440 主图。木纹、织物、墙面颜色及高度贴图已打包。网页版按材质合并大部分网格，保留杯具与墙板的接缝。GLB 只包含室内模型，窗外远景、摄影灯光和 Cycles 材质细节保留在 Blender 工程中。
+
+在项目根目录运行下方命令可重建卧室。验收脚本会重新打开工程并导入 GLB，按几何接缝检查封闭性，核对床架与地毯的接触高度。
+
+```sh
+B=/Applications/Blender.app/Contents/MacOS/Blender
+"$B" -b --factory-startup --python-exit-code 1 -P blender/bedroom.py -- final
+"$B" -b --factory-startup --python-exit-code 1 -P blender/bedroom.py -- web
+npm run blender:qa:bedroom
+```

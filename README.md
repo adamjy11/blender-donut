@@ -1,0 +1,38 @@
+# Sugar Tide · 草莓糖霜甜甜圈
+
+参考 [arjun988/blender-skills](https://github.com/arjun988/blender-skills) 的 blender-director、prop-artist、realistic-style、materials、lighting、rendering 和 qa-review。使用独立的 Blender 后台进程，保留本机正在编辑的场景。
+
+## 制作计划
+- 一枚约 11 cm 的手工炸甜甜圈，真实米制比例，底部原点。金褐色面团保留浅色油炸腰线，覆草莓糖霜，点缀彩色糖针和小糖珠。
+- 分层构建环形面团、内外滴边、配料，按比例展开 UV。先检查剪影，再加入表皮气孔、糖衣的细微起伏与反光。
+- 青瓷盘搭配暖色细边。85 mm 近摄，左侧窗光、右侧补光和后方轮廓光。静帧用 Cycles，1800 × 1500。
+- 可编辑母版使用程序材质，Web 版独立导出，目标 10 万三角面内、贴图上限 2048。核查正侧顶及斜视图、线框、面法线、接地、UV 和 GLB。
+
+![成品渲染](donut.png)
+
+## 文件与复现
+
+- `blender/donut.blend` 包含面团、糖霜、彩糖、青瓷盘以及相机和灯光。打开后按 F12 渲染。
+- `public/models/donut.glb` 仅含甜甜圈。面团和糖霜各自烘焙颜色、粗糙度与切线空间法线。彩糖采用顶点色。
+- `blender/donut.py` 控制几何、材质、随机种子和布景。`blender/web.py` 仅在生成 GLB 时调用。
+
+在项目根目录运行以下命令会重新生成成品。验收脚本使用本机安装的 blender-asset-qa。
+
+```sh
+B=/Applications/Blender.app/Contents/MacOS/Blender
+"$B" -b --factory-startup --python-exit-code 1 -P blender/donut.py -- final
+"$B" -b --factory-startup --python-exit-code 1 -P blender/donut.py -- web
+npm run blender:qa
+bash blender/review.sh blender/donut.blend SM_Brioche SM_Glaze SM_Sprinkles
+```
+
+## 面数与质检
+
+| 组成 | Cycles 三角面 | Web 三角面 |
+| --- | ---: | ---: |
+| 面团 | 161,280 | 16,384 |
+| 糖霜 | 322,560 | 18,816 |
+| 彩糖 | 48,960 | 14,280 |
+| 合计 | 532,800 | 49,480 |
+
+上述数值只统计甜甜圈的三个网格。检查范围包括底部接地、封闭性、法线方向、UV 和 GLB 回读。多角度检查图位于临时目录 `_qa`，可按需重建。

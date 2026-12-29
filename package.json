@@ -1,0 +1,7 @@
+{
+  "name": "blender-donut",
+  "private": true,
+  "scripts": {
+    "blender:qa": "/Applications/Blender.app/Contents/MacOS/Blender -b blender/donut.blend --python-exit-code 1 -P blender/qa.py -- render && /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P blender/qa.py -- web"
+  }
+}

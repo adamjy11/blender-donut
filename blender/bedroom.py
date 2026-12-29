@@ -6,7 +6,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 tmp=root/'_qa'/'room'; tmp.mkdir(parents=True,exist_ok=True)
 mode=sys.argv[-1]
-web=mode=='web'
+web=mode in ('web','sun-web')
 assert b.app.background
 b.ops.wm.read_factory_settings(use_empty=True)
 s=b.context.scene;s.unit_settings.system='METRIC'
@@ -459,7 +459,8 @@ elif mode=='final':
     b.ops.wm.save_as_mainfile(filepath=str(root/'blender/bedroom.blend'),compress=True)
     s.render.filepath=str(root/'bedroom.png')
     b.ops.render.render(write_still=True)
-elif mode=='web':
+
+def export_room(filename):
     # Apply modifiers on this independent lower-resolution build. Keep one mesh per finish.
     b.context.view_layer.update()
     dg=b.context.evaluated_depsgraph_get()
@@ -484,4 +485,6 @@ elif mode=='web':
         done.append(new)
         b.ops.object.select_all(action='DESELECT')
     for o in done:o.select_set(True)
-    assert 'FINISHED' in b.ops.export_scene.gltf(filepath=str(root/'public/models/bedroom.glb'),export_format='GLB',use_selection=True,export_animations=False,export_yup=True,export_cameras=False,export_lights=False)
+    assert 'FINISHED' in b.ops.export_scene.gltf(filepath=str(root/'public/models'/filename),export_format='GLB',use_selection=True,export_animations=False,export_yup=True,export_cameras=False,export_lights=False)
+
+if mode=='web':export_room('bedroom.glb')

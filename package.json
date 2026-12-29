@@ -2,7 +2,8 @@
   "name": "blender-donut",
   "private": true,
   "scripts": {
-    "blender:qa": "/Applications/Blender.app/Contents/MacOS/Blender -b blender/donut.blend --python-exit-code 1 -P blender/qa.py -- render && /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P blender/qa.py -- web && npm run blender:qa:bedroom",
-    "blender:qa:bedroom": "/Applications/Blender.app/Contents/MacOS/Blender -b blender/bedroom.blend --python-exit-code 1 -P blender/bedroom_qa.py"
+    "blender:qa": "/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup blender/donut.blend --python-exit-code 1 -P blender/qa.py -- render && /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P blender/qa.py -- web && npm run blender:qa:bedroom && npm run blender:qa:sunroom",
+    "blender:qa:bedroom": "/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup blender/bedroom.blend --python-exit-code 1 -P blender/bedroom_qa.py",
+    "blender:qa:sunroom": "/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup blender/sunroom.blend --python-exit-code 1 -P blender/bedroom_qa.py"
   }
 }

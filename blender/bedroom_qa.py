@@ -6,7 +6,16 @@ sys.path.insert(0,str(Path.home()/'.agents/skills/blender-asset-qa/scripts'))
 import qa_check
 from mathutils import Vector as V
 assert b.app.background
-target=root/'public/models/bedroom.glb'
+day=Path(b.data.filepath).stem=='sunroom'
+target=root/'public/models'/('sunroom.glb' if day else 'bedroom.glb')
+if day:
+    assert b.data.images['forest_slope_4k.hdr'].packed_file
+    assert all(i.packed_file for i in b.data.images if i.source=='FILE' and i.users)
+    assert b.context.scene.camera.name=='CAM_SideLight'
+    assert any(l.type=='SUN' and l.energy>0 for l in b.data.lights)
+    assert b.context.scene.render.resolution_x==2400
+    assert b.context.scene.render.resolution_y==1600
+
 with target.open('rb') as f:
     assert f.read(4)==b'glTF'
     f.seek(12);size,kind=struct.unpack('<II',f.read(8));data=json.loads(f.read(size))

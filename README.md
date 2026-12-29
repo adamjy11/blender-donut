@@ -55,3 +55,27 @@ B=/Applications/Blender.app/Contents/MacOS/Blender
 "$B" -b --factory-startup --python-exit-code 1 -P blender/bedroom.py -- web
 npm run blender:qa:bedroom
 ```
+
+## Afternoon Light · 午后光影
+
+[新版卧室](sunroom.html) · [2400 × 1600 原图](sunroom.png) · [Blender 工程](blender/sunroom.blend) · [室内 GLB](public/models/sunroom.glb) · [上一版](bedroom.html)
+
+![午后光影](sunroom.png)
+
+[正面视角 · 窗格与树影](sunroom-front.png)
+
+日光从左窗入射。窗框、窗外的枝叶和室内绿植共同投影，床头阅读灯只保留局部暖光。盖毯通过射线检测贴合被面，床品加入细褶与织物法线。相机使用 36 mm 焦距与轻微景深。
+
+可直接打开 sunroom.blend 并按 F12 重新渲染，材质和环境贴图已经内嵌。GLB 用于查看室内模型，未烘入 Cycles 日光、窗外林景和景深。场景是按原卧室布局制作的室内效果图。
+
+### 素材与复现
+
+本版采用 Poly Haven 的 [Forest Slope](https://polyhaven.com/a/forest_slope) 窗外全景、[Wood Table 001](https://polyhaven.com/a/wood_table_001) 木纹和 [Fabric Pattern 07](https://polyhaven.com/a/fabric_pattern_07) 织物法线，按 [CC0](https://polyhaven.com/license) 使用。脚本从原卧室布局重新建模时会把上述素材下载到临时目录，直接打开工程无需下载。
+
+```sh
+B=/Applications/Blender.app/Contents/MacOS/Blender
+"$B" -b --factory-startup --python-exit-code 1 -P blender/sunroom.py -- sun-final
+"$B" -b --factory-startup --python-exit-code 1 -P blender/sunroom.py -- sun-web
+"$B" -b --factory-startup blender/sunroom.blend --python-exit-code 1 -P blender/sunroom_front.py
+npm run blender:qa:sunroom
+```
